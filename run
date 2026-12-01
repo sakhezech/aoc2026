@@ -35,8 +35,11 @@ def cli(argv: Sequence[str] | None = None) -> None:
         """,
     )
     parser.add_argument(
+        '-e',
         '--prefix',
+        nargs='?',
         default='solve_',
+        const='extra_',
         help="""
         prefix of the functions that will be selected as the solutions
         (defaults to 'solve_')
