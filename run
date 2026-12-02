@@ -12,6 +12,10 @@ from collections.abc import Sequence
 from pathlib import Path
 
 
+def is_aoc_ongoing(date: datetime.datetime) -> bool:
+    return date.month == 12 and date.day <= 12
+
+
 def cli(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(
         'run',
@@ -73,7 +77,9 @@ def cli(argv: Sequence[str] | None = None) -> None:
     )
     parser.add_argument(
         '--pull',
-        action='store_true',
+        nargs='?',
+        default='',
+        const='.',
         help="""
         pull input data (session cookie in 'AOC_SESSION' env var)
         """,
@@ -92,7 +98,7 @@ def cli(argv: Sequence[str] | None = None) -> None:
 
     date = datetime.datetime.now(tz=zoneinfo.ZoneInfo('Etc/GMT+5'))
     if args.day == '.':
-        if date.month != 12 or date.day > 12:
+        if not is_aoc_ongoing(date):
             raise ValueError("can't infer day if AoC is not ongoing")
         args.day = str(date.day)
 
@@ -105,13 +111,22 @@ def cli(argv: Sequence[str] | None = None) -> None:
     )
 
     if args.pull:
+        if args.pull == '.':
+            if not is_aoc_ongoing(date):
+                raise ValueError("can't infer year if AoC is not ongoing")
+            args.pull = str(date.year)
         if not args.day.isdigit():
             raise ValueError(f'not digit: {args.day}')
+        if not args.pull.isdigit():
+            raise ValueError(f'not digit: {args.pull}')
         session = os.getenv('AOC_SESSION')
         if not session:
             raise ValueError("'AOC_SESSION' env var not set")
         request = urllib.request.Request(
-            url=f'https://adventofcode.com/2026/day/{int(args.day)}/input',
+            url=(
+                'https://adventofcode.com'
+                f'/{int(args.pull)}/day/{int(args.day)}/input'
+            ),
             headers={'Cookie': f'session={session}'},
         )
         response: http.client.HTTPResponse = urllib.request.urlopen(request)
