@@ -75,7 +75,7 @@ def cli(argv: Sequence[str] | None = None) -> None:
         '--pull',
         action='store_true',
         help="""
-        pull input data ('AOC_SESSION' env var or '.session' file)
+        pull input data (session cookie in 'AOC_SESSION' env var)
         """,
     )
     parser.add_argument(
@@ -107,9 +107,9 @@ def cli(argv: Sequence[str] | None = None) -> None:
     if args.pull:
         if not args.day.isdigit():
             raise ValueError(f'not digit: {args.day}')
-        session = (
-            os.getenv('AOC_SESSION') or Path('.session').read_text().strip()
-        )
+        session = os.getenv('AOC_SESSION')
+        if not session:
+            raise ValueError("'AOC_SESSION' env var not set")
         request = urllib.request.Request(
             url=f'https://adventofcode.com/2026/day/{int(args.day)}/input',
             headers={'Cookie': f'session={session}'},
