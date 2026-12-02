@@ -5,6 +5,7 @@ import http.client
 import importlib
 import os
 import sys
+import time
 import urllib.request
 import zoneinfo
 from collections.abc import Sequence
@@ -65,6 +66,12 @@ def cli(argv: Sequence[str] | None = None) -> None:
         help="force select an input file ('-' for stdin)",
     )
     parser.add_argument(
+        '-t',
+        '--time',
+        action='store_true',
+        help='measure solution time',
+    )
+    parser.add_argument(
         '--pull',
         action='store_true',
         help="""
@@ -121,7 +128,14 @@ def cli(argv: Sequence[str] | None = None) -> None:
     module = importlib.import_module(module_name)
     for name, solution in module.__dict__.items():
         if name.startswith(args.prefix):
-            print(f'{name.removeprefix(args.prefix)}:', solution(input))
+            st = time.perf_counter()
+            result = solution(input)
+            et = time.perf_counter()
+
+            msg = f'{name.removeprefix(args.prefix)}: {result}'
+            if args.time:
+                msg += f' (in {et - st:0.3f}s)'
+            print(msg)
 
 
 if __name__ == '__main__':
