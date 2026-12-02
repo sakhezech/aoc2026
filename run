@@ -77,12 +77,15 @@ def cli(argv: Sequence[str] | None = None) -> None:
     )
     parser.add_argument(
         '--pull',
-        nargs='?',
-        default='',
-        const='.',
+        action='store_true',
         help="""
         pull input data (session cookie in 'AOC_SESSION' env var)
         """,
+    )
+    parser.add_argument(
+        '--year',
+        type=int,
+        help='year for pulling input data',
     )
     parser.add_argument(
         'day',
@@ -95,12 +98,15 @@ def cli(argv: Sequence[str] | None = None) -> None:
     )
 
     args = parser.parse_args(argv)
+    session = os.getenv('AOC_SESSION')
 
     date = datetime.datetime.now(tz=zoneinfo.ZoneInfo('Etc/GMT+5'))
     if args.day == '.':
         if not is_aoc_ongoing(date):
             raise ValueError("can't infer day if AoC is not ongoing")
         args.day = str(date.day)
+    if not args.year and is_aoc_ongoing(date):
+        args.year = date.year
 
     sys.path.insert(0, str(args.solutions_dir))
     module_name = f'day{int(args.day):0>2}' if args.day.isdigit() else args.day
@@ -111,21 +117,16 @@ def cli(argv: Sequence[str] | None = None) -> None:
     )
 
     if args.pull:
-        if args.pull == '.':
-            if not is_aoc_ongoing(date):
-                raise ValueError("can't infer year if AoC is not ongoing")
-            args.pull = str(date.year)
+        if not args.year:
+            raise ValueError("can't infer year if AoC is not ongoing")
         if not args.day.isdigit():
             raise ValueError(f'not digit: {args.day}')
-        if not args.pull.isdigit():
-            raise ValueError(f'not digit: {args.pull}')
-        session = os.getenv('AOC_SESSION')
         if not session:
             raise ValueError("'AOC_SESSION' env var not set")
         request = urllib.request.Request(
             url=(
                 'https://adventofcode.com'
-                f'/{int(args.pull)}/day/{int(args.day)}/input'
+                f'/{int(args.year)}/day/{int(args.day)}/input'
             ),
             headers={'Cookie': f'session={session}'},
         )
