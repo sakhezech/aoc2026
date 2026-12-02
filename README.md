@@ -1,22 +1,12 @@
 # Advent of Code 2026
 
-Advent of Code 2026 solutions.
+Advent of Code 2026 solutions in Python.
 
-## Design
-
-General:
-
-- Standard libraries only, no external or internal libraries allowed.
-- No major refactoring after solving the puzzle.
-- If the comment was made after solving the puzzle, mark it as such.
-
-Commits:
-
-- `feat`: puzzle solutions.
-- `refactor`: code changes outside of puzzles (`./run`).
-- `chore`: other changes (`README.md`, `pyproject.toml`).
+Standard library only, largely preserving the solutions in the state they were when the star was obtained.
 
 ## Get Started
+
+Put your Advent of Code session cookie in `AOC_SESSION` env var.
 
 The entrypoint for the puzzles is `./run` (`./run --help`).
 
@@ -26,4 +16,6 @@ cd aoc2026
 uv sync --extra dev
 source .venv/bin/activate
 fate check
+./run --pull 2026 1
+./run 1
 ```
