@@ -132,6 +132,7 @@ def cli(argv: Sequence[str] | None = None) -> None:
         response: http.client.HTTPResponse = urllib.request.urlopen(request)
         input = response.read()
 
+        input_path.parent.mkdir(parents=True, exist_ok=True)
         input_path.write_bytes(input)
         return
 
