@@ -16,6 +16,6 @@ cd aoc2026
 uv sync --extra dev
 source .venv/bin/activate
 fate check
-./run --pull 2026 1
+./run --pull --year 2026 1
 ./run 1
 ```
