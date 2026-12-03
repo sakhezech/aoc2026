@@ -53,3 +53,39 @@ def solve_part2(input: str) -> int:
     # NOTE: after solving the puzzle
     # just return len(seen) no need to track total
     return total
+
+
+# NOTE: added after solving the puzzle
+# no seen tracking (and faster) verison
+def extra_part2_0(input: str) -> int:
+    total = 0
+    points = {
+        (x, y)
+        for y, line in enumerate(input.splitlines())
+        for x, char in enumerate(line)
+        if char == '#'
+    }
+
+    for p1, p2 in itertools.combinations(sorted(points), r=2):
+        x1, y1 = p1
+        x2, y2 = p2
+
+        if x1 > x2 or y1 >= y2:
+            continue
+
+        x_diff = x2 - x1
+        y_diff = y2 - y1
+
+        x3 = x2 - y_diff
+        y3 = y2 + x_diff
+
+        x4 = x1 - y_diff
+        y4 = y1 + x_diff
+
+        p3 = (x3, y3)
+        p4 = (x4, y4)
+
+        if p3 in points and p4 in points:
+            total += 1
+
+    return total
