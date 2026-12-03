@@ -2,6 +2,14 @@ import itertools
 
 
 def solve_part1(input: str) -> int:
+    # NOTE: after solving the puzzle
+    # at first i had a defaultdict here without y2 in map check
+    # it gave me 'dictionary changed size during iteration'
+    # then i changed it to a simple dict with setdefault
+    # it game me KeyError as expected
+    # then i added y2 in map check
+    # i should have kept defaultdict and added the check
+    # but oh well
     map: dict[int, set[int]] = {}
     total = 0
     for y, line in enumerate(input.splitlines()):
@@ -12,6 +20,8 @@ def solve_part1(input: str) -> int:
     for y1, xs in map.items():
         if len(xs) < 2:
             continue
+        # NOTE: after solving the puzzle
+        # diff = abs(x2 - x1) is way prettier than sorted(xs)
         for x1, x2 in itertools.combinations(sorted(xs), r=2):
             diff = x2 - x1
             y2 = y1 + diff
