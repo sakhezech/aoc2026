@@ -68,6 +68,10 @@ def solve_part2(input: str) -> str:
         for x, id_ in enumerate(line)
     }
 
+    # NOTE: after solving the puzzle
+    # lmao it doesn't handle rotations
+    # works on my input though
+
     x1, y1 = id_to_coord[1]
     x2, _ = id_to_coord[2]
     _, y3 = id_to_coord[3]
