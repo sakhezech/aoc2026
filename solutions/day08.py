@@ -25,7 +25,7 @@ def solve_part2(input: str) -> str:
     a = 1
     b = 1
     c = -2 * (start + pwd_len - len(passwd))
-    x = math.ceil((-b + math.sqrt(b**2 - 4 * a * c)) / 2 * a)
+    x = math.ceil((-b + math.sqrt(b**2 - 4 * a * c)) / (2 * a))
 
     prev_len = len(passwd) + ((x - 1) ** 2 + (x - 1)) // 2
 
